@@ -1,0 +1,282 @@
+<!-- Name          : Kalyan Teja Rayapati
+
+     starting date : 21/11/25
+
+     Assignment    : Assignment 2
+
+     Subject       : Web design and development-->
+
+<!-- 100SMILES Dental Care - Booking/Appointment Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - 100SMILES Dental Care</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="scroll-indicator"></div>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>100SMILES Dental Care</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="staff.html">Staff</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="articles.html">Articles</a></li>
+                <li><a href="booking.html" class="cta-button active">Book Appointment</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Book Your Appointment</h1>
+                <p>Get 25% discount when you book online!</p>
+            </div>
+        </section>
+
+        <section class="booking-content">
+            <div class="container">
+                <div class="booking-intro">
+                    <div class="intro-box">
+                        <p><strong>Quick & Easy Booking</strong></p>
+                        <p>Fill out the form below to schedule your appointment. All fields marked with <span class="required">*</span> are required. We'll confirm your appointment within 24 hours.</p>
+                    </div>
+                </div>
+
+                <!-- Booking Form: Main form for appointment scheduling with JavaScript validation -->
+                <form id="bookingForm" class="booking-form" novalidate>
+                    <!-- Personal Information Section: Collects patient's basic details -->
+                    <div class="form-section">
+                        <h2>Personal Information</h2>
+                        
+                        <!-- First Name Field: Required text input with validation -->
+                        <div class="form-group">
+                            <label for="firstName">First Name <span class="required">*</span></label>
+                            <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                            <span class="error-message" id="firstNameError"></span>
+                        </div>
+
+                        <!-- Last Name Field: Required text input with validation -->
+                        <div class="form-group">
+                            <label for="lastName">Last Name <span class="required">*</span></label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                            <span class="error-message" id="lastNameError"></span>
+                        </div>
+
+                        <!-- Email Field: Required email input with format validation and helper text -->
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                            <span class="help-text">We'll send confirmation to this email</span>
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+
+                        <!-- Phone Field: Required telephone input with format validation and helper text -->
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" placeholder="07 1234 5678" required>
+                            <span class="help-text">We'll call if we need to confirm or reschedule</span>
+                            <span class="error-message" id="phoneError"></span>
+                        </div>
+
+                        <!-- Date of Birth Field: Required date input for age verification -->
+                        <div class="form-group">
+                            <label for="dateOfBirth">Date of Birth <span class="required">*</span></label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                            <span class="error-message" id="dateOfBirthError"></span>
+                        </div>
+                    </div>
+
+                    <!-- Appointment Details Section: Collects appointment-specific information -->
+                    <div class="form-section">
+                        <h2>Appointment Details</h2>
+
+                        <div class="form-group">
+                            <label for="appointmentType">Type of Appointment <span class="required">*</span></label>
+                            <select id="appointmentType" name="appointmentType" required>
+                                <option value="">Please select...</option>
+                                <option value="routine">Routine Check-up</option>
+                                <option value="cleaning">Professional Cleaning</option>
+                                <option value="annual">Annual Dental Check-Up</option>
+                                <option value="emergency">Emergency Care</option>
+                                <option value="orthodontic">Orthodontic Consultation</option>
+                                <option value="pediatric">Pediatric Consultation</option>
+                                <option value="cosmetic">Cosmetic Dentistry</option>
+                                <option value="implant">Dental Implant Consultation</option>
+                                <option value="rootcanal">Root Canal Treatment</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="error-message" id="appointmentTypeError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="preferredDate">Preferred Date <span class="required">*</span></label>
+                            <input type="date" id="preferredDate" name="preferredDate" required>
+                            <span class="help-text">Select your preferred appointment date</span>
+                            <span class="error-message" id="preferredDateError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="preferredTime">Preferred Time <span class="required">*</span></label>
+                            <select id="preferredTime" name="preferredTime" required>
+                                <option value="">Please select...</option>
+                                <option value="morning">Morning (8:30am - 12:00pm)</option>
+                                <option value="afternoon">Afternoon (12:00pm - 4:00pm)</option>
+                                <option value="evening">Evening (4:00pm - 6:30pm)</option>
+                            </select>
+                            <span class="error-message" id="preferredTimeError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="preferredDoctor">Preferred Doctor (Optional)</label>
+                            <select id="preferredDoctor" name="preferredDoctor">
+                                <option value="">No preference</option>
+                                <option value="johanna">Dr. Johanna Grey (Orthodontics)</option>
+                                <option value="emily">Dr. Emily Carter (Pediatric)</option>
+                                <option value="benedict">Dr. Benedict Sloan (General)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Additional Information</h2>
+
+                        <div class="form-group">
+                            <label for="insurance">Do you have dental insurance?</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="insurance" value="yes"> Yes
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="insurance" value="no"> No
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="insuranceDetails" style="display: none;">
+                            <label for="insuranceProvider">Insurance Provider</label>
+                            <input type="text" id="insuranceProvider" name="insuranceProvider">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="previousVisit">Is this your first visit to 100SMILES Dental Care?</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="previousVisit" value="yes"> Yes, first visit
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="previousVisit" value="no"> No, returning patient
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="medicalConditions">Medical Conditions or Allergies (Please list any relevant medical conditions or allergies)</label>
+                            <textarea id="medicalConditions" name="medicalConditions" rows="4" placeholder="Enter any medical conditions, allergies, or medications you are currently taking..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reason">Reason for Visit / Additional Notes</label>
+                            <textarea id="reason" name="reason" rows="4" placeholder="Please provide any additional information about your visit or specific concerns..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="howDidYouHear">How did you hear about us?</label>
+                            <select id="howDidYouHear" name="howDidYouHear">
+                                <option value="">Please select...</option>
+                                <option value="internet">Internet Search</option>
+                                <option value="social">Social Media</option>
+                                <option value="referral">Friend/Family Referral</option>
+                                <option value="advertisement">Advertisement</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Special Offers</h2>
+                        <div class="offer-notice">
+                            <p><strong>Special Offer:</strong> Get 25% discount on your next dental visit when you book through our online booking form!</p>
+                            <p><strong>Free Checkup:</strong> Join us for a free dental checkup on Saturday 5th July, starting at 9 am*</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                                <span>I agree to the terms and conditions and privacy policy <span class="required">*</span></span>
+                            </label>
+                            <span class="error-message" id="agreeTermsError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                <span>I would like to receive newsletters and special offers via email</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Submit Booking</button>
+                        <button type="reset" class="btn-secondary">Reset Form</button>
+                    </div>
+
+                    <div id="formSuccess" class="success-message" style="display: none;">
+                        <h3>Thank you for your booking!</h3>
+                        <p>Your appointment request has been submitted successfully. We will contact you shortly to confirm your appointment.</p>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>100SMILES Dental Care</h3>
+                    <p>33 Fantail Street, Razole, Queensland</p>
+                    <p>Phone: 07 5000 5599</p>
+                    <p>Email: admin@100smilesdentalcare.com.au</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Trading Hours</h3>
+                    <p>Monday - Friday: 8:30am - 6:30 PM</p>
+                    <p>Saturday - Sunday: 8:30am - 1pm</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="staff.html">Staff</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="articles.html">Articles</a></li>
+                        <li><a href="booking.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 100SMILES Dental Care. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
